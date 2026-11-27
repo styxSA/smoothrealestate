@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://smoothrealestate.eu/sitemap.xml
