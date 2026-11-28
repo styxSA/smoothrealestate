@@ -18,3 +18,5 @@ main.property:has(.opera-hero)>section:not(.opera-hero){max-width:1440px;margin-
 
 /* Opera district location */
 .location-lifestyle{text-align:center}.location-lifestyle .property-copy{margin:0 auto 28px}.location-lifestyle h3{font:italic clamp(20px,2.5vw,30px)/1.3 Georgia,serif;margin:12px 0 18px}.location-lifestyle figure{margin:0 auto;max-width:1440px}.location-lifestyle img{display:block;width:100%;height:auto}.location-lifestyle figcaption{font-size:12px;margin-top:10px;color:inherit;opacity:.75}
+
+.opera-hero.g retta-hero{} .opera-hero.gretta-hero::before{background-image:url(/assets/gretta/sea.webp);background-position:center 55%}.gretta-grid img{object-fit:cover}.gretta-grid figure:nth-child(1){grid-column:span 2}.gretta-grid figure:nth-child(1) img{object-position:center 45%}@media(max-width:700px){.gretta-grid figure:nth-child(1){grid-column:1/-1}}
