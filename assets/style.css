@@ -6,3 +6,5 @@
 
 /* Consistent listing card pricing */
 .tile{display:flex;flex-direction:column}.tile .copy{display:flex;flex-direction:column;flex:1;align-items:flex-start}.tile .card-status{margin:8px 0 16px}.tile .card-pricing{margin-top:auto;padding-top:12px;width:100%}.tile .card-price{margin:0;font-size:19px;font-weight:500}.tile .card-secondary{margin:4px 0 0;font-size:14px;min-height:1.7em}.tile .copy>.button{margin-top:20px}
+
+.location-editorial{border-top:1px solid #d6cfc3}.location-intro{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.location-intro figure{margin:0}.location-intro img{width:100%;display:block;max-height:460px;object-fit:cover}.location-intro figcaption{font-size:13px;color:#63594b;margin-top:8px}.location-text{max-width:850px;margin:36px auto}.location-text h2{font-size:clamp(26px,3vw,38px)}.location-back{display:block;margin:0 6% 40px;text-decoration:underline}@media(max-width:700px){.location-intro{grid-template-columns:1fr;gap:12px}}
