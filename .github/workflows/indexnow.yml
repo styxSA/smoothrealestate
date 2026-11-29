@@ -29,6 +29,7 @@ jobs:
         run: |
           python3 <<'PY'
           import urllib.request
+          import urllib.error
           import xml.etree.ElementTree as ET
           import json
           import os
@@ -39,12 +40,23 @@ jobs:
           sitemap = f"{base}/sitemap.xml"
           key_location = f"{base}/{key}.txt"
 
-          with urllib.request.urlopen(key_location) as response:
-              if response.read().decode().strip() != key:
-                  raise RuntimeError("Invalid IndexNow key file")
+          headers = {
+              "User-Agent": "Mozilla/5.0 (compatible; SmoothRealEstate-IndexNow/1.0)",
+              "Accept": "*/*"
+          }
 
-          with urllib.request.urlopen(sitemap) as response:
-              root = ET.fromstring(response.read())
+          def fetch(url):
+              print(f"Fetching: {url}", flush=True)
+              request = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return response.read()
+
+          if fetch(key_location).decode().strip() != key:
+              raise RuntimeError("Invalid IndexNow key file")
+
+          print("IndexNow key verified")
+
+          root = ET.fromstring(fetch(sitemap))
 
           ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
           urls = list(dict.fromkeys(
@@ -65,11 +77,19 @@ jobs:
           request = urllib.request.Request(
               "https://api.indexnow.org/indexnow",
               data=json.dumps(payload).encode("utf-8"),
-              headers={"Content-Type": "application/json; charset=utf-8"},
+              headers={
+                  **headers,
+                  "Content-Type": "application/json; charset=utf-8"
+              },
               method="POST"
           )
 
-          with urllib.request.urlopen(request) as response:
-              print(f"IndexNow HTTP status: {response.status}")
-              print(f"Submitted {len(urls)} URLs")
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  print(f"IndexNow HTTP status: {response.status}")
+                  print(f"Submitted {len(urls)} URLs")
+          except urllib.error.HTTPError as e:
+              print(f"IndexNow HTTP error: {e.code}")
+              print(e.read().decode(errors="replace"))
+              raise
           PY
