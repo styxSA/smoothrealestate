@@ -21,3 +21,5 @@ main.property:has(.opera-hero)>section:not(.opera-hero){max-width:1440px;margin-
 
 .property-hero.opera-hero.gretta-hero::before{background:url(/assets/gretta/barcolana.webp) center 65%/cover no-repeat}.gretta-grid img{object-fit:cover}.gretta-grid figure:nth-child(1){grid-column:span 2}.gretta-grid figure:nth-child(1) img{object-position:center 45%}@media(max-width:700px){.gretta-grid figure:nth-child(1){grid-column:1/-1}}
 .gretta-prices{display:flex;flex-wrap:wrap;gap:20px 44px;margin:24px 0 28px}.gretta-price-label{text-transform:uppercase;letter-spacing:1.5px;font-size:12px;margin:0 0 6px}.gretta-hero .gretta-prices .price{margin:0 0 4px;line-height:1.1}.gretta-price-note{margin:0;font-size:14px}.gretta-hero .gretta-prices>div{min-width:150px}@media(max-width:700px){.gretta-prices{gap:16px 24px}.gretta-hero .gretta-prices .price{font-size:32px}}
+
+.property-hero.opera-hero.royal-hero::before{background:url(/assets/royal/main-room.webp) center/cover no-repeat}
