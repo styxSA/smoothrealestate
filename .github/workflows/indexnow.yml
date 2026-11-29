@@ -1,0 +1,75 @@
+name: IndexNow - Smooth Real Estate
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '.github/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+jobs:
+  submit-indexnow:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wait for Cloudflare Pages deployment
+        run: sleep 120
+
+      - name: Submit sitemap URLs to IndexNow
+        env:
+          INDEXNOW_KEY: 3ecefc925ba54bdd980ff8a1c9a85b15
+        run: |
+          python3 <<'PY'
+          import urllib.request
+          import xml.etree.ElementTree as ET
+          import json
+          import os
+
+          host = "smoothrealestate.eu"
+          key = os.environ["INDEXNOW_KEY"]
+          base = f"https://{host}"
+          sitemap = f"{base}/sitemap.xml"
+          key_location = f"{base}/{key}.txt"
+
+          with urllib.request.urlopen(key_location) as response:
+              if response.read().decode().strip() != key:
+                  raise RuntimeError("Invalid IndexNow key file")
+
+          with urllib.request.urlopen(sitemap) as response:
+              root = ET.fromstring(response.read())
+
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = list(dict.fromkeys(
+              node.text for node in root.findall("s:url/s:loc", ns)
+              if node.text and node.text.startswith(base + "/")
+          ))
+
+          if not urls:
+              raise RuntimeError("No URLs found in sitemap")
+
+          payload = {
+              "host": host,
+              "key": key,
+              "keyLocation": key_location,
+              "urlList": urls
+          }
+
+          request = urllib.request.Request(
+              "https://api.indexnow.org/indexnow",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json; charset=utf-8"},
+              method="POST"
+          )
+
+          with urllib.request.urlopen(request) as response:
+              print(f"IndexNow HTTP status: {response.status}")
+              print(f"Submitted {len(urls)} URLs")
+          PY
